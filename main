@@ -1,0 +1,1110 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Daily End Line QI Report</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+        
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            padding: 20px;
+            color: #333;
+        }
+        
+        .container {
+            width: 100%;
+            max-width: 1100px;
+            background: white;
+            border-radius: 12px;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15);
+            overflow: hidden;
+            margin: 20px 0;
+        }
+        
+        header {
+            background: #2c3e50;
+            color: white;
+            padding: 20px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .admin-login-btn {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            background: rgba(255, 255, 255, 0.2);
+            border: none;
+            color: white;
+            padding: 8px 15px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            transition: background 0.3s;
+        }
+        
+        .admin-login-btn:hover {
+            background: rgba(255, 255, 255, 0.3);
+        }
+        
+        .date-display {
+            font-size: 1.2rem;
+            margin-top: 8px;
+            opacity: 0.9;
+        }
+        
+        .target {
+            background: #3498db;
+            color: white;
+            padding: 12px 20px;
+            text-align: center;
+            font-weight: 600;
+        }
+        
+        .main-content {
+            padding: 25px;
+        }
+        
+        .section-title {
+            font-size: 1.3rem;
+            margin-bottom: 15px;
+            padding-bottom: 8px;
+            border-bottom: 2px solid #eee;
+            color: #2c3e50;
+            font-weight: 600;
+        }
+        
+        .input-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 12px;
+            margin-bottom: 25px;
+        }
+        
+        .line-input-group {
+            display: flex;
+            align-items: center;
+            background: #f8f9fa;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px solid #ddd;
+            position: relative;
+        }
+        
+        .line-label {
+            font-weight: 600;
+            min-width: 65px;
+        }
+        
+        .percent-input {
+            width: 50px;
+            padding: 6px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            text-align: center;
+            margin: 0 8px;
+            font-weight: 600;
+        }
+        
+        .percent-input:focus {
+            outline: none;
+            border-color: #3498db;
+            box-shadow: 0 0 0 2px rgba(52, 152, 219, 0.2);
+        }
+        
+        .indicator {
+            font-size: 1.2rem;
+            margin-left: 10px;
+        }
+        
+        .green { color: #27ae60; }
+        .yellow { color: #f39c12; }
+        .red { color: #e74c3c; }
+        
+        .high-risk-section {
+            background: #fff4f4;
+            border: 1px solid #ffd1d1;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+        }
+        
+        .high-risk-title {
+            color: #e74c3c;
+            margin-bottom: 12px;
+        }
+        
+        .high-risk-list {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 10px;
+        }
+        
+        .high-risk-item {
+            background: #ffebeb;
+            padding: 8px 12px;
+            border-radius: 6px;
+            font-weight: 500;
+        }
+        
+        .action-note {
+            background: #e8f4fc;
+            border-left: 5px solid #3498db;
+            padding: 18px;
+            border-radius: 4px;
+            margin: 25px 0;
+        }
+        
+        .action-title {
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: #2c3e50;
+        }
+        
+        .buttons {
+            display: flex;
+            gap: 15px;
+            margin-top: 25px;
+            flex-wrap: wrap;
+        }
+        
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 6px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+        
+        .btn-update {
+            background: #3498db;
+            color: white;
+        }
+        
+        .btn-update:hover {
+            background: #2980b9;
+        }
+        
+        .btn-copy {
+            background: #27ae60;
+            color: white;
+        }
+        
+        .btn-copy:hover {
+            background: #219653;
+        }
+        
+        .btn-paste {
+            background: #9b59b6;
+            color: white;
+        }
+        
+        .btn-paste:hover {
+            background: #8e44ad;
+        }
+        
+        .copy-notification {
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            background: #27ae60;
+            color: white;
+            padding: 12px 25px;
+            border-radius: 6px;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+            opacity: 0;
+            transition: opacity 0.3s;
+            z-index: 1000;
+        }
+        
+        .copy-notification.show {
+            opacity: 1;
+        }
+        
+        /* Login Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+        
+        .modal-title {
+            text-align: center;
+            margin-bottom: 20px;
+            color: #2c3e50;
+        }
+        
+        .form-group {
+            margin-bottom: 20px;
+        }
+        
+        .form-group label {
+            display: block;
+            margin-bottom: 5px;
+            font-weight: 600;
+        }
+        
+        .form-group input, .form-group textarea {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            font-size: 16px;
+        }
+        
+        .form-group textarea {
+            min-height: 100px;
+            resize: vertical;
+        }
+        
+        .modal-buttons {
+            display: flex;
+            justify-content: space-between;
+            gap: 10px;
+        }
+        
+        .modal-btn {
+            padding: 10px 20px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+        }
+        
+        .btn-login {
+            background: #3498db;
+            color: white;
+            flex: 1;
+        }
+        
+        .btn-cancel {
+            background: #e74c3c;
+            color: white;
+        }
+        
+        /* Settings Panel */
+        .settings-panel {
+            background: #f8f9fa;
+            border: 1px solid #ddd;
+            border-radius: 8px;
+            padding: 20px;
+            margin: 20px 0;
+            display: none;
+        }
+        
+        .settings-title {
+            color: #2c3e50;
+            margin-bottom: 15px;
+        }
+        
+        .threshold-controls {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+        
+        .threshold-control {
+            display: flex;
+            flex-direction: column;
+        }
+        
+        .threshold-control label {
+            font-weight: 600;
+            margin-bottom: 5px;
+        }
+        
+        .threshold-control input {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+        }
+        
+        .text-controls {
+            margin: 20px 0;
+        }
+        
+        .text-control {
+            margin-bottom: 15px;
+        }
+        
+        .line-management {
+            margin: 20px 0;
+            border-top: 1px solid #ddd;
+            padding-top: 20px;
+        }
+        
+        .line-controls {
+            display: flex;
+            gap: 10px;
+            margin-bottom: 15px;
+        }
+        
+        .line-controls input {
+            padding: 8px;
+            border: 1px solid #ccc;
+            border-radius: 4px;
+            flex: 1;
+        }
+        
+        .line-list {
+            max-height: 200px;
+            overflow-y: auto;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+            padding: 10px;
+        }
+        
+        .line-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 8px;
+            border-bottom: 1px solid #eee;
+        }
+        
+        .line-item:last-child {
+            border-bottom: none;
+        }
+        
+        .line-item-buttons {
+            display: flex;
+            gap: 5px;
+        }
+        
+        .line-item-btn {
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 4px;
+            padding: 4px 8px;
+            cursor: pointer;
+            font-size: 12px;
+        }
+        
+        .line-item-btn.delete {
+            background: #e74c3c;
+        }
+        
+        .btn-save {
+            background: #27ae60;
+            color: white;
+            padding: 10px 15px;
+            border: none;
+            border-radius: 4px;
+            cursor: pointer;
+            font-weight: 600;
+            margin-top: 15px;
+        }
+        
+        /* Paste Modal */
+        .paste-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0, 0, 0, 0.7);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .paste-modal-content {
+            background: white;
+            padding: 30px;
+            border-radius: 10px;
+            width: 90%;
+            max-width: 500px;
+            box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+        }
+        
+        .paste-instructions {
+            margin-bottom: 15px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        .paste-example {
+            background: #f8f9fa;
+            padding: 10px;
+            border-radius: 4px;
+            margin: 10px 0;
+            font-family: monospace;
+            font-size: 0.9rem;
+        }
+        
+        footer {
+            text-align: center;
+            margin-top: 20px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+        }
+        
+        @media (max-width: 768px) {
+            .input-grid {
+                grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+            }
+            
+            .buttons {
+                flex-direction: column;
+            }
+            
+            .admin-login-btn {
+                position: relative;
+                top: 0;
+                right: 0;
+                margin-bottom: 15px;
+            }
+            
+            header {
+                display: flex;
+                flex-direction: column;
+                align-items: center;
+            }
+            
+            .line-controls {
+                flex-direction: column;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Login Modal -->
+    <div class="modal" id="loginModal">
+        <div class="modal-content">
+            <h2 class="modal-title">Admin Login</h2>
+            <div class="form-group">
+                <label for="username">User ID:</label>
+                <input type="text" id="username" placeholder="Enter admin user ID">
+            </div>
+            <div class="form-group">
+                <label for="password">Password:</label>
+                <input type="password" id="password" placeholder="Enter password">
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn btn-login" id="loginBtn">Login</button>
+                <button class="modal-btn btn-cancel" id="cancelBtn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Paste Modal -->
+    <div class="paste-modal" id="pasteModal">
+        <div class="paste-modal-content">
+            <h2 class="modal-title">Paste Percentages from Excel</h2>
+            <div class="paste-instructions">
+                Copy percentages from Excel and paste them below. The system will automatically detect and apply them in order.
+            </div>
+            <div class="paste-example">
+                Example format from Excel:<br>
+                1%<br>
+                2%<br>
+                3%<br>
+                4%<br>
+                5%
+            </div>
+            <div class="form-group">
+                <textarea id="pasteArea" placeholder="Paste your percentages here (from Excel)" rows="10"></textarea>
+            </div>
+            <div class="modal-buttons">
+                <button class="modal-btn btn-login" id="pasteApplyBtn">Apply to Lines</button>
+                <button class="modal-btn btn-cancel" id="pasteCancelBtn">Cancel</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1><i class="fas fa-clipboard-check"></i> Daily End Line QI Report</h1>
+            <div class="date-display" id="currentDate">Loading date...</div>
+            <button class="admin-login-btn" id="adminLoginBtn">
+                <i class="fas fa-lock"></i> Admin Login
+            </button>
+        </header>
+        
+        <div class="target" id="targetText">
+            <i class="fas fa-bullseye"></i> Sewing Defects Target 10% Below
+        </div>
+        
+        <div class="main-content">
+            <!-- Settings Panel (visible only after admin login) -->
+            <div class="settings-panel" id="settingsPanel">
+                <h3 class="settings-title"><i class="fas fa-cog"></i> Defect Threshold Settings</h3>
+                <div class="threshold-controls">
+                    <div class="threshold-control">
+                        <label for="greenThreshold">Green (🟢) Max %:</label>
+                        <input type="number" id="greenThreshold" min="0" max="100" value="8">
+                    </div>
+                    <div class="threshold-control">
+                        <label for="yellowThreshold">Yellow (🟡) Max %:</label>
+                        <input type="number" id="yellowThreshold" min="0" max="100" value="15">
+                    </div>
+                    <div class="threshold-control">
+                        <label for="redThreshold">Red (🔴) Min %:</label>
+                        <input type="number" id="redThreshold" min="0" max="100" value="16">
+                    </div>
+                    <div class="threshold-control">
+                        <label for="highRiskThreshold">High-Risk Min %:</label>
+                        <input type="number" id="highRiskThreshold" min="0" max="100" value="16">
+                    </div>
+                </div>
+                
+                <div class="text-controls">
+                    <h3 class="settings-title"><i class="fas fa-font"></i> Text Customization</h3>
+                    <div class="text-control">
+                        <label for="targetMessage">Target Message:</label>
+                        <textarea id="targetMessage" placeholder="Enter target message">Sewing Defects Target 10% Below</textarea>
+                    </div>
+                    <div class="text-control">
+                        <label for="actionNote">Action Note:</label>
+                        <textarea id="actionNote" placeholder="Enter action note">The acceptable defect percentage is below 10%. Necessary corrective measures must be taken promptly to improve the overall quality performance, especially for high-risk lines.</textarea>
+                    </div>
+                </div>
+                
+                <div class="line-management">
+                    <h3 class="settings-title"><i class="fas fa-list"></i> Line Management</h3>
+                    <div class="line-controls">
+                        <input type="text" id="newLineName" placeholder="Enter new line name">
+                        <button class="btn-save" id="addLineBtn">Add Line</button>
+                    </div>
+                    <div class="line-list" id="lineList">
+                        <!-- Line items will be added here -->
+                    </div>
+                </div>
+                
+                <button class="btn-save" id="saveAllBtn">
+                    <i class="fas fa-save"></i> Save All Settings
+                </button>
+            </div>
+            
+            <h2 class="section-title">Quality Performance by Line (Defect %):</h2>
+            
+            <div class="input-grid" id="lines-container">
+                <!-- Line inputs will be generated here -->
+            </div>
+            
+            <div class="high-risk-section">
+                <h3 class="high-risk-title"><i class="fas fa-exclamation-circle"></i> High-Risk Lines (Defect ><span id="highRiskValue">16</span>%):</h3>
+                <div class="high-risk-list" id="high-risk-container">
+                    <!-- High risk lines will be generated here -->
+                </div>
+            </div>
+            
+            <div class="action-note">
+                <div class="action-title"><i class="fas fa-clipboard-list"></i> Action Note:</div>
+                <p id="actionNoteText">The acceptable defect percentage is below 10%. Necessary corrective measures must be taken promptly to improve the overall quality performance, especially for high-risk lines.</p>
+            </div>
+            
+            <div class="buttons">
+                <button class="btn btn-update" id="update-btn">
+                    <i class="fas fa-sync-alt"></i> Update Report
+                </button>
+                <button class="btn btn-paste" id="paste-btn">
+                    <i class="fas fa-paste"></i> Paste from Excel
+                </button>
+                <button class="btn btn-copy" id="copy-btn">
+                    <i class="fas fa-copy"></i> Copy Report
+                </button>
+            </div>
+        </div>
+    </div>
+    
+    <div class="copy-notification" id="copy-notification">
+        <i class="fas fa-check-circle"></i> Report copied to clipboard!
+    </div>
+    
+    <footer>
+        <p>Quality Inspection System • © 2025 Apparel Manufacturing Co.</p>
+    </footer>
+
+    <script>
+        // Set current date
+        function updateDate() {
+            const now = new Date();
+            const formattedDate = `${String(now.getDate()).padStart(2, '0')}-${String(now.getMonth() + 1).padStart(2, '0')}-${now.getFullYear()}`;
+            document.getElementById('currentDate').textContent = formattedDate;
+            return formattedDate;
+        }
+        
+        const currentDate = updateDate();
+        
+        // Load data from localStorage or initialize with defaults
+        function loadData() {
+            const savedData = localStorage.getItem('qiReportData');
+            if (savedData) {
+                return JSON.parse(savedData);
+            }
+            
+            // Default data
+            return {
+                lineData: [
+                    { line: '01', percent: 12 }, { line: '02', percent: 12 }, { line: '03', percent: 12 },
+                    { line: '04', percent: 17 }, { line: '05', percent: 16 }, { line: '06', percent: 16 },
+                    { line: '07', percent: 15 }, { line: '08', percent: 15 }, { line: '09', percent: 19 },
+                    { line: '10', percent: 12 }, { line: '11', percent: 18 }, { line: '12', percent: 46 },
+                    { line: '13', percent: 21 }, { line: '14', percent: 18 }, { line: '15', percent: 28 },
+                    { line: '16', percent: 15 }, { line: '17', percent: 31 }, { line: '18', percent: 12 },
+                    { line: '19', percent: 14 }, { line: '20', percent: 24 }, { line: '21', percent: 16 },
+                    { line: '22', percent: 14 }, { line: '23', percent: 11 }, { line: '24', percent: 51 },
+                    { line: '25', percent: 25 }, { line: '26', percent: 25 }, { line: '27', percent: 0 }
+                ],
+                thresholds: {
+                    green: 8,
+                    yellow: 15,
+                    red: 16,
+                    highRisk: 16
+                },
+                textContent: {
+                    target: "Sewing Defects Target 10% Below",
+                    actionNote: "The acceptable defect percentage is below 10%. Necessary corrective measures must be taken promptly to improve the overall quality performance, especially for high-risk lines."
+                }
+            };
+        }
+        
+        // Save data to localStorage
+        function saveData() {
+            const dataToSave = {
+                lineData,
+                thresholds,
+                textContent
+            };
+            localStorage.setItem('qiReportData', JSON.stringify(dataToSave));
+        }
+        
+        // Initialize data
+        let { lineData, thresholds, textContent } = loadData();
+        
+        const linesContainer = document.getElementById('lines-container');
+        const highRiskContainer = document.getElementById('high-risk-container');
+        const updateBtn = document.getElementById('update-btn');
+        const copyBtn = document.getElementById('copy-btn');
+        const pasteBtn = document.getElementById('paste-btn');
+        const copyNotification = document.getElementById('copy-notification');
+        const adminLoginBtn = document.getElementById('adminLoginBtn');
+        const loginModal = document.getElementById('loginModal');
+        const loginBtn = document.getElementById('loginBtn');
+        const cancelBtn = document.getElementById('cancelBtn');
+        const settingsPanel = document.getElementById('settingsPanel');
+        const saveAllBtn = document.getElementById('saveAllBtn');
+        const highRiskValueSpan = document.getElementById('highRiskValue');
+        const targetTextElement = document.getElementById('targetText');
+        const actionNoteTextElement = document.getElementById('actionNoteText');
+        const addLineBtn = document.getElementById('addLineBtn');
+        const newLineNameInput = document.getElementById('newLineName');
+        const lineList = document.getElementById('lineList');
+        const pasteModal = document.getElementById('pasteModal');
+        const pasteApplyBtn = document.getElementById('pasteApplyBtn');
+        const pasteCancelBtn = document.getElementById('pasteCancelBtn');
+        const pasteArea = document.getElementById('pasteArea');
+        
+        // Function to get emoji for percentage based on thresholds
+        function getEmoji(percent) {
+            if (percent >= 1 && percent <= thresholds.green) return {emoji: '🟢', class: 'green'};
+            if (percent > thresholds.green && percent <= thresholds.yellow) return {emoji: '🟡', class: 'yellow'};
+            if (percent >= thresholds.red && percent <= 100) return {emoji: '🔴', class: 'red'};
+            return {emoji: '', class: ''};
+        }
+        
+        // Function to display all lines with input fields
+        function displayLines() {
+            linesContainer.innerHTML = '';
+            
+            lineData.forEach(item => {
+                const indicator = getEmoji(item.percent);
+                
+                const lineDiv = document.createElement('div');
+                lineDiv.className = 'line-input-group';
+                
+                lineDiv.innerHTML = `
+                    <span class="line-label">Line ${item.line}</span>
+                    <input type="number" class="percent-input" value="${item.percent}" min="0" max="100" data-line="${item.line}">
+                    <span class="line-label">%</span>
+                    <span class="indicator ${indicator.class}">${indicator.emoji}</span>
+                `;
+                
+                linesContainer.appendChild(lineDiv);
+            });
+        }
+        
+        // Function to update high-risk lines display
+        function updateHighRiskLines() {
+            highRiskContainer.innerHTML = '';
+            highRiskValueSpan.textContent = thresholds.highRisk;
+            
+            const highRiskLines = lineData.filter(item => item.percent >= thresholds.highRisk && item.percent <= 100);
+            
+            if (highRiskLines.length > 0) {
+                highRiskLines.forEach(item => {
+                    const riskItem = document.createElement('div');
+                    riskItem.className = 'high-risk-item';
+                    riskItem.innerHTML = `Line ${item.line} – ${item.percent}% 🔴`;
+                    highRiskContainer.appendChild(riskItem);
+                });
+            } else {
+                highRiskContainer.innerHTML = '<div>No high-risk lines</div>';
+            }
+        }
+        
+        // Function to update text content
+        function updateTextContent() {
+            targetTextElement.innerHTML = `<i class="fas fa-bullseye"></i> ${textContent.target}`;
+            actionNoteTextElement.textContent = textContent.actionNote;
+        }
+        
+        // Function to update line list in admin panel
+        function updateLineList() {
+            lineList.innerHTML = '';
+            
+            lineData.forEach(item => {
+                const lineItem = document.createElement('div');
+                lineItem.className = 'line-item';
+                
+                const lineNameInput = document.createElement('input');
+                lineNameInput.type = 'text';
+                lineNameInput.value = item.line;
+                lineNameInput.dataset.original = item.line;
+                lineNameInput.addEventListener('change', (e) => {
+                    const originalLine = e.target.dataset.original;
+                    const newLine = e.target.value;
+                    
+                    if (newLine && newLine !== originalLine) {
+                        // Check if line name already exists
+                        if (lineData.some(line => line.line === newLine)) {
+                            alert('Line name already exists!');
+                            e.target.value = originalLine;
+                            return;
+                        }
+                        
+                        // Update line name
+                        const lineItem = lineData.find(line => line.line === originalLine);
+                        if (lineItem) {
+                            lineItem.line = newLine;
+                            e.target.dataset.original = newLine;
+                            displayLines();
+                            updateHighRiskLines();
+                        }
+                    } else {
+                        e.target.value = originalLine;
+                    }
+                });
+                
+                const deleteBtn = document.createElement('button');
+                deleteBtn.className = 'line-item-btn delete';
+                deleteBtn.innerHTML = '<i class="fas fa-trash"></i>';
+                deleteBtn.addEventListener('click', () => {
+                    if (lineData.length <= 1) {
+                        alert('You must have at least one line!');
+                        return;
+                    }
+                    
+                    if (confirm('Are you sure you want to delete this line?')) {
+                        const index = lineData.findIndex(line => line.line === item.line);
+                        if (index !== -1) {
+                            lineData.splice(index, 1);
+                            updateLineList();
+                            displayLines();
+                            updateHighRiskLines();
+                        }
+                    }
+                });
+                
+                const buttonContainer = document.createElement('div');
+                buttonContainer.className = 'line-item-buttons';
+                buttonContainer.appendChild(deleteBtn);
+                
+                lineItem.appendChild(lineNameInput);
+                lineItem.appendChild(buttonContainer);
+                lineList.appendChild(lineItem);
+            });
+        }
+        
+        // Enhanced function to parse pasted percentages from Excel
+        function parsePastedPercentages(text) {
+            // Handle Excel-specific characters and formats
+            const cleanedText = text
+                .replace(/[​  ]/g, ' ') // Remove various space characters
+                .replace(/[℉]/g, '%') // Fix special percentage symbol
+                .replace(/[^\d%\n\t,\. ]/g, '') // Remove unwanted characters but keep numbers, %, newlines, tabs, commas, dots, and spaces
+                .trim();
+            
+            // Split by newlines, commas, tabs, or multiple spaces
+            const values = cleanedText.split(/[\n,\t ]+/)
+                .map(val => val.trim())
+                .filter(val => val !== '')
+                .map(val => {
+                    // Handle percentage values (remove % sign and convert)
+                    if (val.includes('%')) {
+                        val = val.replace('%', '');
+                    }
+                    
+                    // Extract numeric value
+                    const num = parseFloat(val);
+                    return isNaN(num) ? null : Math.min(100, Math.max(0, Math.round(num)));
+                })
+                .filter(val => val !== null);
+            
+            return values;
+        }
+        
+        // Function to apply pasted percentages
+        function applyPastedPercentages(percentages) {
+            if (percentages.length === 0) {
+                alert('No valid percentages found in the pasted text.');
+                return false;
+            }
+            
+            if (percentages.length > lineData.length) {
+                alert(`You pasted ${percentages.length} values but there are only ${lineData.length} lines. Only the first ${lineData.length} values will be used.`);
+            } else if (percentages.length < lineData.length) {
+                alert(`You pasted ${percentages.length} values but there are ${lineData.length} lines. Only the first ${percentages.length} lines will be updated.`);
+            }
+            
+            // Apply percentages to lines in order
+            for (let i = 0; i < Math.min(percentages.length, lineData.length); i++) {
+                lineData[i].percent = percentages[i];
+            }
+            
+            displayLines();
+            updateHighRiskLines();
+            saveData();
+            
+            return true;
+        }
+        
+        // Function to generate copyable text
+        function generateCopyText() {
+            let text = `📅 Daily End Line QI Report – ${currentDate}\n`;
+            text += `🎯 ${textContent.target}\n\n`;
+            text += `Quality Performance by Line (Defect %):\n\n`;
+            
+            lineData.forEach(item => {
+                const indicator = getEmoji(item.percent);
+                text += `Line ${item.line} – ${item.percent}% ${indicator.emoji}\n`;
+            });
+            
+            const highRiskLines = lineData.filter(item => item.percent >= thresholds.highRisk && item.percent <= 100);
+            if (highRiskLines.length > 0) {
+                text += `\n🔴 High-Risk Lines (Defect >${thresholds.highRisk}%):\n`;
+                highRiskLines.forEach(item => {
+                    text += `Line ${item.line} – ${item.percent}%🔴\n`;
+                });
+            }
+            
+            text += `\n📌 Action Note:\n`;
+            text += `${textContent.actionNote}`;
+            
+            return text;
+        }
+        
+        // Update button click handler
+        updateBtn.addEventListener('click', () => {
+            // Get all input elements
+            const inputs = document.querySelectorAll('.percent-input');
+            
+            // Update lineData with new values
+            inputs.forEach(input => {
+                const line = input.dataset.line;
+                const percent = parseInt(input.value) || 0;
+                const lineItem = lineData.find(item => item.line === line);
+                if (lineItem) {
+                    lineItem.percent = percent;
+                }
+            });
+            
+            // Refresh the display
+            displayLines();
+            updateHighRiskLines();
+            saveData();
+        });
+        
+        // Copy button click handler
+        copyBtn.addEventListener('click', () => {
+            const copyText = generateCopyText();
+            
+            // Copy to clipboard
+            navigator.clipboard.writeText(copyText).then(() => {
+                // Show notification
+                copyNotification.classList.add('show');
+                setTimeout(() => {
+                    copyNotification.classList.remove('show');
+                }, 3000);
+            }).catch(err => {
+                console.error('Failed to copy: ', err);
+                alert('Failed to copy report. Please try again.');
+            });
+        });
+        
+        // Paste button click handler
+        pasteBtn.addEventListener('click', () => {
+            // Show current values as example
+            const exampleValues = lineData.map(line => line.percent + '%').join('\n');
+            pasteArea.value = exampleValues;
+            pasteModal.style.display = 'flex';
+            pasteArea.focus();
+            pasteArea.select();
+        });
+        
+        // Apply paste button click handler
+        pasteApplyBtn.addEventListener('click', () => {
+            const pastedText = pasteArea.value;
+            const percentages = parsePastedPercentages(pastedText);
+            
+            if (applyPastedPercentages(percentages)) {
+                pasteModal.style.display = 'none';
+                const appliedCount = Math.min(percentages.length, lineData.length);
+                alert(`Successfully applied ${appliedCount} percentages to the lines in sequence.`);
+            }
+        });
+        
+        // Cancel paste button click handler
+        pasteCancelBtn.addEventListener('click', () => {
+            pasteModal.style.display = 'none';
+        });
+        
+        // Admin login functionality
+        adminLoginBtn.addEventListener('click', () => {
+            loginModal.style.display = 'flex';
+        });
+        
+        cancelBtn.addEventListener('click', () => {
+            loginModal.style.display = 'none';
+            document.getElementById('username').value = '';
+            document.getElementById('password').value = '';
+        });
+        
+        loginBtn.addEventListener('click', () => {
+            const username = document.getElementById('username').value;
+            const password = document.getElementById('password').value;
+            
+            if (username === 'admin' && password === '127627') {
+                // Successful login
+                loginModal.style.display = 'none';
+                settingsPanel.style.display = 'block';
+                document.getElementById('username').value = '';
+                document.getElementById('password').value = '';
+                
+                // Set current threshold values in inputs
+                document.getElementById('greenThreshold').value = thresholds.green;
+                document.getElementById('yellowThreshold').value = thresholds.yellow;
+                document.getElementById('redThreshold').value = thresholds.red;
+                document.getElementById('highRiskThreshold').value = thresholds.highRisk;
+                
+                // Set current text values in inputs
+                document.getElementById('targetMessage').value = textContent.target;
+                document.getElementById('actionNote').value = textContent.actionNote;
+                
+                // Update line list
+                updateLineList();
+            } else {
+                alert('Invalid credentials. Please try again.');
+            }
+        });
+        
+        // Add new line
+        addLineBtn.addEventListener('click', () => {
+            const newLineName = newLineNameInput.value.trim();
+            
+            if (!newLineName) {
+                alert('Please enter a line name');
+                return;
+            }
+            
+            // Check if line name already exists
+            if (lineData.some(line => line.line === newLineName)) {
+                alert('Line name already exists!');
+                return;
+            }
+            
+            // Add new line with 0% default
+            lineData.push({ line: newLineName, percent: 0 });
+            newLineNameInput.value = '';
+            
+            // Update displays
+            updateLineList();
+            displayLines();
+            updateHighRiskLines();
+            saveData();
+        });
+        
+        // Save all settings
+        saveAllBtn.addEventListener('click', () => {
+            const greenValue = parseInt(document.getElementById('greenThreshold').value);
+            const yellowValue = parseInt(document.getElementById('yellowThreshold').value);
+            const redValue = parseInt(document.getElementById('redThreshold').value);
+            const highRiskValue = parseInt(document.getElementById('highRiskThreshold').value);
+            
+            if (isNaN(greenValue) || isNaN(yellowValue) || isNaN(redValue) || isNaN(highRiskValue)) {
+                alert('Please enter valid numbers for all thresholds.');
+                return;
+            }
+            
+            if (greenValue >= yellowValue || yellowValue >= redValue) {
+                alert('Color thresholds must be in increasing order: Green < Yellow < Red');
+                return;
+            }
+            
+            if (highRiskValue < 0 || highRiskValue > 100) {
+                alert('High-Risk threshold must be between 0 and 100');
+                return;
+            }
+            
+            thresholds.green = greenValue;
+            thresholds.yellow = yellowValue;
+            thresholds.red = redValue;
+            thresholds.highRisk = highRiskValue;
+            
+            // Update text content
+            textContent.target = document.getElementById('targetMessage').value;
+            textContent.actionNote = document.getElementById('actionNote').value;
+            
+            alert('All settings saved successfully!');
+            displayLines();
+            updateHighRiskLines();
+            updateTextContent();
+            saveData();
+        });
+        
+        // Initial display
+        displayLines();
+        updateHighRiskLines();
+        updateTextContent();
+    </script>
+</body>
+</html>
